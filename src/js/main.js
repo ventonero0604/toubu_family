@@ -61,8 +61,47 @@ $(document).ready(function () {
     }
   });
 
+  // モーダルの実装（data-modal -> data-modal-content 対応）
+  $('.js-modal').on('click', function (e) {
+    e.preventDefault();
+    scrollTop = $(window).scrollTop();
+
+    const modalId = $(this).data('modal'); // 1,2,3 など
+    const $target = $(`.Modal[data-modal-content="${modalId}"]`);
+    if (!$target.length) return;
+
+    // 必要なら他のモーダルは閉じる
+    $('.Modal.is-open').not($target).removeClass('is-open');
+
+    $target.addClass('is-open');
+    $('body').css('--scroll-top', `-${scrollTop}px`).addClass('no-scroll');
+  });
+
+  // 共通のモーダル閉鎖処理
+  function closeModal($modal) {
+    if (!$modal || !$modal.length) return;
+    $modal.removeClass('is-open');
+    $('body').removeClass('no-scroll').css('--scroll-top', '');
+    $(window).scrollTop(scrollTop);
+  }
+
+  // オーバーレイ（モーダル本体）をクリックしたらそのモーダルのみ閉じる
+  $(document).on('click', '.Modal', function (e) {
+    if (e.target === this) {
+      closeModal($(this));
+    }
+  });
+
+  // モーダル内の閉じるボタン（.js-modal-close）でその親モーダルのみ閉じる
+  $(document).on('click', '.js-modal-close', function (e) {
+    e.preventDefault();
+    const $modal = $(this).closest('.Modal');
+    closeModal($modal);
+  });
+
   // ScrollReveal の設定
-  ScrollReveal().reveal('.reveal', {
+  const sr = ScrollReveal();
+  sr.reveal('.reveal', {
     duration: 1000,
     distance: '50px',
     origin: 'bottom',
@@ -74,154 +113,160 @@ $(document).ready(function () {
   });
 
   // セクションタイトル
-  ScrollReveal().reveal('.SectionTitle', {
-    duration: 1000,
-    distance: '30px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // モーダル内の .SectionTitle は除外して適用
+  const sectionTitles = Array.from(document.querySelectorAll('.SectionTitle')).filter(
+    el => !el.closest('.Modal')
+  );
+  if (sectionTitles.length) {
+    sr.reveal(sectionTitles, {
+      duration: 1000,
+      distance: '30px',
+      origin: 'bottom',
+      opacity: 0,
+      easing: 'ease-in-out',
+      reset: false
+    });
+  }
 
-  // カード要素
-  ScrollReveal().reveal('.Card', {
-    duration: 1000,
-    distance: '50px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false,
-    viewFactor: 0.2,
-    interval: 100
-  });
+  // // カード要素
+  // ScrollReveal().reveal('.Card', {
+  //   duration: 1000,
+  //   distance: '50px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false,
+  //   viewFactor: 0.2,
+  //   interval: 100
+  // });
 
-  // obj系の画像 - ポップアップ効果
-  ScrollReveal().reveal('[class*="obj"]', {
-    duration: 600,
-    scale: 0.3,
-    opacity: 0,
-    easing: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
-    reset: false,
-    viewFactor: 0.1,
-    interval: 150,
-    delay: 300
-  });
+  // // obj系の画像 - ポップアップ効果
+  // ScrollReveal().reveal('[class*="obj"]', {
+  //   duration: 600,
+  //   scale: 0.3,
+  //   opacity: 0,
+  //   easing: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+  //   reset: false,
+  //   viewFactor: 0.1,
+  //   interval: 150,
+  //   delay: 300
+  // });
 
-  // 出店ブース関連の要素
-  ScrollReveal().reveal('.item-booth .title, .item-other .title', {
-    duration: 1000,
-    distance: '30px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // // 出店ブース関連の要素
+  // ScrollReveal().reveal('.item-booth .title, .item-other .title', {
+  //   duration: 1000,
+  //   distance: '30px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false
+  // });
 
-  ScrollReveal().reveal('.item-booth .list, .item-other .list', {
-    duration: 1000,
-    distance: '50px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false,
-    interval: 200
-  });
+  // ScrollReveal().reveal('.item-booth .list, .item-other .list', {
+  //   duration: 1000,
+  //   distance: '50px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false,
+  //   interval: 200
+  // });
 
-  ScrollReveal().reveal('.item-booth .category', {
-    duration: 800,
-    distance: '20px',
-    origin: 'left',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // ScrollReveal().reveal('.item-booth .category', {
+  //   duration: 800,
+  //   distance: '20px',
+  //   origin: 'left',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false
+  // });
 
-  ScrollReveal().reveal('.item-booth ul li', {
-    duration: 600,
-    scale: 0.9,
-    opacity: 0,
-    easing: 'ease-out',
-    reset: false,
-    interval: 80
-  });
+  // ScrollReveal().reveal('.item-booth ul li', {
+  //   duration: 600,
+  //   scale: 0.9,
+  //   opacity: 0,
+  //   easing: 'ease-out',
+  //   reset: false,
+  //   interval: 80
+  // });
 
-  // マップセクション
-  ScrollReveal().reveal('.Map .map', {
-    duration: 1000,
-    distance: '50px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // // マップセクション
+  // ScrollReveal().reveal('.Map .map', {
+  //   duration: 1000,
+  //   distance: '50px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false
+  // });
 
-  ScrollReveal().reveal('.Map .access', {
-    duration: 1000,
-    distance: '50px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false,
-    delay: 200
-  });
+  // ScrollReveal().reveal('.Map .access', {
+  //   duration: 1000,
+  //   distance: '50px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false,
+  //   delay: 200
+  // });
 
-  // マップセクションの注意事項 - 見出し
-  ScrollReveal().reveal('.Map .info .heading', {
-    duration: 1000,
-    distance: '30px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false,
-    delay: 400
-  });
+  // // マップセクションの注意事項 - 見出し
+  // ScrollReveal().reveal('.Map .info .heading', {
+  //   duration: 1000,
+  //   distance: '30px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false,
+  //   delay: 400
+  // });
 
-  // マップセクションの注意事項 - 各項目
-  ScrollReveal().reveal('.Map .info .list li', {
-    duration: 1000,
-    distance: '50px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false,
-    interval: 150,
-    delay: 500
-  });
+  // // マップセクションの注意事項 - 各項目
+  // ScrollReveal().reveal('.Map .info .list li', {
+  //   duration: 1000,
+  //   distance: '50px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false,
+  //   interval: 150,
+  //   delay: 500
+  // });
 
-  // サブタイトル
-  ScrollReveal().reveal('.subTitle', {
-    duration: 1000,
-    distance: '30px',
-    origin: 'bottom',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // // サブタイトル
+  // ScrollReveal().reveal('.subTitle', {
+  //   duration: 1000,
+  //   distance: '30px',
+  //   origin: 'bottom',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false
+  // });
 
-  // 異なるアニメーションパターン
-  ScrollReveal().reveal('.reveal-left', {
-    duration: 1000,
-    distance: '50px',
-    origin: 'left',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // // 異なるアニメーションパターン
+  // ScrollReveal().reveal('.reveal-left', {
+  //   duration: 1000,
+  //   distance: '50px',
+  //   origin: 'left',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false
+  // });
 
-  ScrollReveal().reveal('.reveal-right', {
-    duration: 1000,
-    distance: '50px',
-    origin: 'right',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // ScrollReveal().reveal('.reveal-right', {
+  //   duration: 1000,
+  //   distance: '50px',
+  //   origin: 'right',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false
+  // });
 
-  ScrollReveal().reveal('.reveal-fade', {
-    duration: 1000,
-    distance: '0px',
-    opacity: 0,
-    easing: 'ease-in-out',
-    reset: false
-  });
+  // ScrollReveal().reveal('.reveal-fade', {
+  //   duration: 1000,
+  //   distance: '0px',
+  //   opacity: 0,
+  //   easing: 'ease-in-out',
+  //   reset: false
+  // });
 });

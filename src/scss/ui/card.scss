@@ -10,22 +10,19 @@
   margin-bottom: 0.6rem;
   overflow: hidden;
 
-  &-large {
+  &-full {
     width: 105rem;
     display: grid;
     place-items: center;
     gap: 2rem;
-    padding: 6.8rem 2rem;
+    padding: 4rem 2rem;
     @include sp {
       width: 33.5rem;
       padding: 4.5rem 2rem;
     }
 
     .logo {
-      width: 76.2rem;
-      @include sp {
-        width: 27rem;
-      }
+      width: 21.5rem;
     }
 
     .date {
@@ -63,10 +60,17 @@
       }
     }
 
+    .alert {
+      color: #e83828;
+      font-size: 2.4rem;
+      @include sp {
+        font-size: 1.7rem;
+      }
+    }
+
     .title {
       font-size: 3.2rem;
       font-weight: bold;
-      margin-top: 1rem;
       @include sp {
         font-size: 1.8rem;
         text-align: center;
@@ -92,6 +96,62 @@
           margin-right: 0.4rem;
         }
       }
+    }
+  }
+
+  &-large {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    @include sp {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .image {
+      width: 100%;
+      height: 100%;
+      img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .logo {
+      width: 19rem;
+      height: 4.4rem;
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+
+      @include sp {
+        width: 14.2rem;
+        height: 3.3rem;
+        top: 1rem;
+        right: 1rem;
+      }
+      img {
+        object-fit: contain;
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    .body {
+      padding: 3rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+      position: relative;
+
+      @include sp {
+        padding: 2rem;
+      }
+    }
+
+    .Button {
+      margin-left: 0;
     }
   }
 
@@ -273,6 +333,27 @@
     margin-top: 1rem;
     @include sp {
       margin-top: unset;
+    }
+  }
+
+  &_buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    @include sp {
+      grid-template-columns: 1fr;
+    }
+    .Button {
+      padding-inline: 4rem;
+      width: 100%;
+      &:after {
+        right: 6rem;
+      }
+      .arrow-icon {
+        right: 2rem;
+      }
     }
   }
 }

@@ -2,7 +2,6 @@
 @use './pxvw.scss' as *;
 
 html {
-  scroll-behavior: smooth;
   font-size: 62.5%;
 
   @include sp {
@@ -21,15 +20,8 @@ body {
   position: relative;
   line-height: 1.6;
   color: var(--text);
-  background: #f7f7f7;
+  background: #e4f4fc;
   font-size: 1.5rem;
-  background: center / contain repeat-y url('../../img/bg_pc.svg') #f7f7f7;
-  background-position-y: 80rem;
-
-  @include sp {
-    background: center / contain repeat-y url('../../img/bg_sp.svg') #f7f7f7;
-    background-position-y: 60rem;
-  }
 }
 
 .en {
@@ -40,6 +32,7 @@ body {
 
 main {
   overflow: hidden;
+  margin-top: -7.6rem;
 }
 
 a {

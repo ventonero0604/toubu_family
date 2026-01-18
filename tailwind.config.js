@@ -12,7 +12,15 @@ module.exports = {
     container: false // Tailwindのcontainerクラスを無効化
   },
   theme: {
-    extend: {},
+    extend: {
+      screens: {
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1536px'
+      }
+    },
     spacing: {
       1: '0.4rem',
       2: '0.8rem',

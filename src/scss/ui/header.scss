@@ -2,7 +2,7 @@
 @use '../foundation/breakPoint.scss' as *;
 
 .Header {
-  padding: 2.5rem 12rem 2.4rem 4rem;
+  padding: 1.5rem 12rem 1.5rem 4rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -11,26 +11,21 @@
   top: 0;
   left: 0;
   z-index: 2;
-  background: #fdfcf8;
+  height: 7.6rem;
 
   @include sp {
-    padding: 2rem;
+    padding: 1rem 2rem;
+    height: unset;
   }
 
   .logo {
     position: relative;
     z-index: 99999;
     img {
-      height: 3.9rem;
+      height: 6rem;
       @include sp {
-        height: 2.4rem;
+        height: 4rem;
       }
-    }
-    .navy {
-      display: block;
-    }
-    .white {
-      display: none;
     }
   }
 
@@ -133,7 +128,7 @@
     height: 2rem;
     cursor: pointer;
     position: fixed;
-    top: 3.2rem;
+    top: 2.8rem;
     right: 2rem;
     display: block;
     z-index: 10000;
