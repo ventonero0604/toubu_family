@@ -99,174 +99,117 @@ $(document).ready(function () {
     closeModal($modal);
   });
 
+  // ========================================
   // ScrollReveal の設定
-  const sr = ScrollReveal();
-  sr.reveal('.reveal', {
+  // ========================================
+  const sr = ScrollReveal({
     duration: 1000,
     distance: '50px',
     origin: 'bottom',
     opacity: 0,
     easing: 'ease-in-out',
     reset: false,
-    viewFactor: 0.2,
-    interval: 100
+    viewFactor: 0.2
   });
 
-  // セクションタイトル
-  // モーダル内の .SectionTitle は除外して適用
+  // ----------------------------------------
+  // セクションタイトル（モーダル内は除外）
+  // ----------------------------------------
   const sectionTitles = Array.from(document.querySelectorAll('.SectionTitle')).filter(
     el => !el.closest('.Modal')
   );
   if (sectionTitles.length) {
     sr.reveal(sectionTitles, {
-      duration: 1000,
-      distance: '30px',
-      origin: 'bottom',
-      opacity: 0,
-      easing: 'ease-in-out',
-      reset: false
+      distance: '30px'
     });
   }
 
-  // // カード要素
-  // ScrollReveal().reveal('.Card', {
-  //   duration: 1000,
-  //   distance: '50px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false,
-  //   viewFactor: 0.2,
-  //   interval: 100
-  // });
+  // ----------------------------------------
+  // Lead セクション
+  // ----------------------------------------
+  sr.reveal('.Lead .Card', {
+    delay: 200
+  });
 
-  // // obj系の画像 - ポップアップ効果
-  // ScrollReveal().reveal('[class*="obj"]', {
-  //   duration: 600,
-  //   scale: 0.3,
-  //   opacity: 0,
-  //   easing: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
-  //   reset: false,
-  //   viewFactor: 0.1,
-  //   interval: 150,
-  //   delay: 300
-  // });
+  // ----------------------------------------
+  // Tour セクション
+  // ----------------------------------------
+  sr.reveal('.Tour .content', {
+    delay: 200
+  });
 
-  // // 出店ブース関連の要素
-  // ScrollReveal().reveal('.item-booth .title, .item-other .title', {
-  //   duration: 1000,
-  //   distance: '30px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false
-  // });
+  sr.reveal('.Tour .Card', {
+    delay: 400
+  });
 
-  // ScrollReveal().reveal('.item-booth .list, .item-other .list', {
-  //   duration: 1000,
-  //   distance: '50px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false,
-  //   interval: 200
-  // });
+  // ----------------------------------------
+  // Event セクション
+  // ----------------------------------------
+  sr.reveal('.Event .list .Card', {
+    interval: 100
+  });
 
-  // ScrollReveal().reveal('.item-booth .category', {
-  //   duration: 800,
-  //   distance: '20px',
-  //   origin: 'left',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false
-  // });
+  // ----------------------------------------
+  // PreOrder セクション
+  // ----------------------------------------
+  sr.reveal('.PreOrder .texts', {
+    distance: '30px'
+  });
 
-  // ScrollReveal().reveal('.item-booth ul li', {
-  //   duration: 600,
-  //   scale: 0.9,
-  //   opacity: 0,
-  //   easing: 'ease-out',
-  //   reset: false,
-  //   interval: 80
-  // });
+  // ----------------------------------------
+  // EventFree セクション
+  // ----------------------------------------
+  sr.reveal('.EventFree .header', {
+    distance: '30px'
+  });
 
-  // // マップセクション
-  // ScrollReveal().reveal('.Map .map', {
-  //   duration: 1000,
-  //   distance: '50px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false
-  // });
+  sr.reveal('.EventFree .list-2col .Card', {
+    interval: 150
+  });
 
-  // ScrollReveal().reveal('.Map .access', {
-  //   duration: 1000,
-  //   distance: '50px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false,
-  //   delay: 200
-  // });
+  sr.reveal('.EventFree .list-3col .Card', {
+    interval: 100,
+    delay: 200
+  });
 
-  // // マップセクションの注意事項 - 見出し
-  // ScrollReveal().reveal('.Map .info .heading', {
-  //   duration: 1000,
-  //   distance: '30px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false,
-  //   delay: 400
-  // });
+  // ----------------------------------------
+  // Map セクション
+  // ----------------------------------------
+  sr.reveal('.Map .access', {
+    delay: 100
+  });
 
-  // // マップセクションの注意事項 - 各項目
-  // ScrollReveal().reveal('.Map .info .list li', {
-  //   duration: 1000,
-  //   distance: '50px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false,
-  //   interval: 150,
-  //   delay: 500
-  // });
+  sr.reveal('.Map .info .heading', {
+    distance: '30px',
+    delay: 200
+  });
 
-  // // サブタイトル
-  // ScrollReveal().reveal('.subTitle', {
-  //   duration: 1000,
-  //   distance: '30px',
-  //   origin: 'bottom',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false
-  // });
+  sr.reveal('.Map .info .list .text', {
+    distance: '20px',
+    interval: 50,
+    delay: 300
+  });
 
-  // // 異なるアニメーションパターン
-  // ScrollReveal().reveal('.reveal-left', {
-  //   duration: 1000,
-  //   distance: '50px',
-  //   origin: 'left',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false
-  // });
+  sr.reveal('.Map .shareholder', {
+    delay: 400
+  });
 
-  // ScrollReveal().reveal('.reveal-right', {
-  //   duration: 1000,
-  //   distance: '50px',
-  //   origin: 'right',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false
-  // });
+  // ----------------------------------------
+  // 汎用クラス
+  // ----------------------------------------
+  sr.reveal('.reveal', {
+    interval: 100
+  });
 
-  // ScrollReveal().reveal('.reveal-fade', {
-  //   duration: 1000,
-  //   distance: '0px',
-  //   opacity: 0,
-  //   easing: 'ease-in-out',
-  //   reset: false
-  // });
+  sr.reveal('.reveal-left', {
+    origin: 'left'
+  });
+
+  sr.reveal('.reveal-right', {
+    origin: 'right'
+  });
+
+  sr.reveal('.reveal-fade', {
+    distance: '0px'
+  });
 });

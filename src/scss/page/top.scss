@@ -121,19 +121,17 @@
         &:after {
           background: white;
           height: 4rem;
-          right: 4rem;
+          right: 9rem;
           @include sp {
             height: 1.4rem;
-            right: 6rem;
+            right: 5rem;
           }
         }
         .arrow-icon {
-          right: 2rem;
-          img {
-            @include sp {
-              width: 1.4rem;
-              right: 4rem;
-            }
+          right: 4rem;
+          @include sp {
+            width: 1.4rem;
+            right: 2rem;
           }
         }
       }
